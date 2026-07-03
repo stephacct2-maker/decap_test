@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decap + GitHub test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 20px 24px; }
+    a.edit { display: inline-block; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="content">Loading…</div>
+  </div>
+  <a class="edit" href="/admin/">✏️ Open the editor</a>
+
+  <!-- Markdown renderer (same library the real manual uses). -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
+  <script>
+    // Fetch the content file, split off the "---" front matter, render the body.
+    fetch('/content/home.md')
+      .then(r => r.text())
+      .then(text => {
+        const m = text.match(/^---\s*[\r\n]([\s\S]*?)[\r\n]---\s*[\r\n]([\s\S]*)$/);
+        const front = m ? m[1] : '';
+        const body  = m ? m[2] : text;
+        const title = (front.match(/title:\s*(.*)/) || [,''])[1].trim();
+        document.getElementById('content').innerHTML =
+          (title ? '<h1>' + title + '</h1>' : '') + marked.parse(body);
+      })
+      .catch(() => { document.getElementById('content').textContent = 'Could not load content.'; });
+  </script>
+</body>
+</html>

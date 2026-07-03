@@ -1,0 +1,22 @@
+# Decap CMS config — DUMMY TEST for Workflow 1 (Decap + GitHub)
+# Docs: https://decapcms.org/docs/
+
+backend:
+  name: github
+  repo: stephacct2-maker/decap-github-test   # <-- your personal GitHub repo
+  branch: main
+
+# Where uploaded images would go (not important for this test).
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - name: "home"
+        label: "Home page"
+        file: "content/home.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
